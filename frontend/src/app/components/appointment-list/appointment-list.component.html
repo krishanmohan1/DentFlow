@@ -1,0 +1,49 @@
+<div class="table-wrap">
+  <table mat-table [dataSource]="appointments">
+    <ng-container matColumnDef="time">
+      <th mat-header-cell *matHeaderCellDef>Time</th>
+      <td mat-cell *matCellDef="let item">{{ item.time }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="patient">
+      <th mat-header-cell *matHeaderCellDef>Patient</th>
+      <td mat-cell *matCellDef="let item">{{ item.patientName }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="phone">
+      <th mat-header-cell *matHeaderCellDef>Phone</th>
+      <td mat-cell *matCellDef="let item">{{ item.patientPhone }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="treatment">
+      <th mat-header-cell *matHeaderCellDef>Treatment</th>
+      <td mat-cell *matCellDef="let item">{{ item.treatmentType }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>Status</th>
+      <td mat-cell *matCellDef="let item"><span class="status {{ item.status }}">{{ item.status }}</span></td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let item">
+        @if (editable) {
+          <button mat-stroked-button [matMenuTriggerFor]="menu">Update</button>
+          <mat-menu #menu="matMenu">
+            @for (status of statuses; track status) {
+              <button mat-menu-item type="button" (click)="statusChange.emit({ appointment: item, status })">{{ status }}</button>
+            }
+          </mat-menu>
+        }
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="columns"></tr>
+    <tr mat-row *matRowDef="let row; columns: columns;"></tr>
+  </table>
+
+  @if (!appointments.length) {
+    <p class="empty">No appointments found.</p>
+  }
+</div>

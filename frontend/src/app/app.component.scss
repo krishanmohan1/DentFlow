@@ -1,0 +1,89 @@
+.shell {
+  min-height: 100vh;
+  display: block;
+}
+
+.shell.doctor-shell {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 24px;
+  background: #0e1424;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .mark {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--accent);
+    color: white;
+    font-family: 'Sora';
+    font-weight: 800;
+  }
+
+  strong, small {
+    display: block;
+  }
+
+  small {
+    color: var(--muted);
+  }
+}
+
+nav {
+  display: grid;
+  gap: 10px;
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    color: var(--muted);
+    border: 1px solid transparent;
+  }
+
+  a.active,
+  a:hover {
+    color: var(--text);
+    background: var(--surface);
+    border-color: var(--border);
+  }
+}
+
+main {
+  padding: 28px;
+  min-width: 0;
+}
+
+main.public {
+  padding: 0;
+}
+
+@media (max-width: 900px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+  }
+}

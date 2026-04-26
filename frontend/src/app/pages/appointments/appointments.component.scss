@@ -1,0 +1,41 @@
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(96px, 1fr));
+  gap: 10px;
+  overflow-x: auto;
+
+  button {
+    min-height: 92px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+
+  .selected {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  span,
+  small,
+  strong {
+    display: block;
+  }
+
+  strong {
+    font-size: 1.6rem;
+    font-family: 'Sora';
+  }
+}
+
+.list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+
+  h2 {
+    margin: 0;
+  }
+}

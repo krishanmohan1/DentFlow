@@ -1,0 +1,80 @@
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 460px);
+  align-items: center;
+  gap: 36px;
+  padding: clamp(24px, 5vw, 72px);
+  background:
+    linear-gradient(120deg, rgba(79, 143, 255, 0.2), transparent 36%),
+    var(--bg);
+}
+
+.login-copy {
+  max-width: 760px;
+
+  a {
+    color: var(--success);
+    font-weight: 900;
+  }
+
+  h1 {
+    margin: 28px 0 14px;
+    font-size: clamp(2.7rem, 6vw, 5.5rem);
+    line-height: 1.02;
+  }
+
+  p {
+    max-width: 620px;
+    font-size: 1.15rem;
+    line-height: 1.7;
+  }
+}
+
+.feature-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+
+  span {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: #d7e0f5;
+    font-weight: 800;
+  }
+}
+
+form {
+  width: 100%;
+  display: grid;
+  gap: 16px;
+}
+
+.eyebrow {
+  color: var(--success);
+  font-weight: 800;
+}
+
+h2 {
+  margin: 0;
+  font-size: 2.3rem;
+}
+
+p {
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+
+button {
+  min-height: 46px;
+  border-radius: 8px;
+}
+
+@media (max-width: 900px) {
+  .login-page {
+    grid-template-columns: 1fr;
+  }
+}

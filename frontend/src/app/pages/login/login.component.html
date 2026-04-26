@@ -1,0 +1,42 @@
+<section class="login-page">
+  <div class="login-copy">
+    <a routerLink="/">Back to patient website</a>
+    <h1>Doctor and admin workspace</h1>
+    <p>Use this portal to manage patient records, schedules, bookings, treatment status, WhatsApp reminders, and revenue visibility.</p>
+
+    <div class="feature-list">
+      <span>Patient registry</span>
+      <span>Appointment control</span>
+      <span>Daily schedule</span>
+      <span>Revenue tracking</span>
+    </div>
+  </div>
+
+  <form class="panel" [formGroup]="form" (ngSubmit)="submit()">
+    <span class="eyebrow">DentaFlow Staff</span>
+    <h2>Secure login</h2>
+    <p>Doctor, receptionist, or clinic admin access.</p>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Username</mat-label>
+      <input matInput formControlName="username">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Password</mat-label>
+      <input matInput type="password" formControlName="password">
+    </mat-form-field>
+
+    <button mat-flat-button color="primary" type="submit" [disabled]="loading">
+      @if (loading) {
+        <mat-spinner diameter="18" />
+      } @else {
+        Login
+      }
+    </button>
+
+    @if (error) {
+      <p class="error-text">{{ error }}</p>
+    }
+  </form>
+</section>

@@ -1,0 +1,130 @@
+{
+  "info": {
+    "name": "DentaFlow APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:9090/api" },
+    { "key": "token", "value": "" },
+    { "key": "patientId", "value": "1" },
+    { "key": "appointmentId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"admin\",\"password\":\"admin123\"}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "Patients - List/Search",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/patients?search=&page=0&size=10"
+      }
+    },
+    {
+      "name": "Patients - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Aarav Sharma\",\"phone\":\"919876543210\",\"email\":\"aarav@example.com\",\"address\":\"Indore\",\"dob\":\"1995-05-12\",\"bloodGroup\":\"B+\"}"
+        },
+        "url": "{{baseUrl}}/patients"
+      }
+    },
+    {
+      "name": "Patients - Update",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Aarav Sharma\",\"phone\":\"919876543210\",\"email\":\"aarav.updated@example.com\",\"address\":\"Indore\",\"dob\":\"1995-05-12\",\"bloodGroup\":\"B+\"}"
+        },
+        "url": "{{baseUrl}}/patients/{{patientId}}"
+      }
+    },
+    {
+      "name": "Patients - Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/patients/{{patientId}}"
+      }
+    },
+    {
+      "name": "Appointments - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"patientId\":1,\"date\":\"2026-04-14\",\"time\":\"10:00\",\"treatmentType\":\"Cleaning\",\"notes\":\"First visit\",\"revenue\":0}"
+        },
+        "url": "{{baseUrl}}/appointments"
+      }
+    },
+    {
+      "name": "Appointments - List by Date/Status",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/appointments?date=2026-04-14&status=CONFIRMED"
+      }
+    },
+    {
+      "name": "Appointments - Update Status",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"DONE\",\"revenue\":2500}"
+        },
+        "url": "{{baseUrl}}/appointments/{{appointmentId}}/status"
+      }
+    },
+    {
+      "name": "Public Booking",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Meera Iyer\",\"phone\":\"919999999999\",\"date\":\"2026-04-15\",\"time\":\"11:00\",\"treatmentType\":\"Consultation\"}"
+        },
+        "url": "{{baseUrl}}/bookings"
+      }
+    },
+    {
+      "name": "Dashboard",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/dashboard"
+      }
+    }
+  ]
+}

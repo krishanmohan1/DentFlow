@@ -1,0 +1,136 @@
+<section class="public-site">
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span>D</span>
+      <strong>DentaFlow</strong>
+    </a>
+    <nav>
+      <a href="#treatments">Treatments</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#location">Location</a>
+    </nav>
+    <div class="actions">
+      <a routerLink="/doctor/login">Doctor login</a>
+      <a mat-flat-button color="primary" href="#booking">Book now</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">SmileCare Clinic</span>
+      <h1>Calm dental care with clear appointments and friendly reminders.</h1>
+      <p>Consultation, cleaning, braces, implants, whitening, and emergency care with a team that keeps your visit simple from booking to follow-up.</p>
+      <div class="hero-actions">
+        <a mat-flat-button color="primary" href="#booking">Book appointment</a>
+        <a mat-stroked-button href="tel:+919876543210">Call clinic</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <strong>Today</strong>
+      <span>Open 9:00 AM - 7:00 PM</span>
+      <small>Near City Center, Indore</small>
+    </div>
+  </section>
+
+  <section class="trust-strip">
+    <div><strong>12k+</strong><span>Smiles treated</span></div>
+    <div><strong>4.9/5</strong><span>Patient rating</span></div>
+    <div><strong>15 min</strong><span>Average wait</span></div>
+    <div><strong>24h</strong><span>Reminder support</span></div>
+  </section>
+
+  <section id="treatments" class="section">
+    <div class="section-title">
+      <span class="eyebrow">What we offer</span>
+      <h2>Treatment for everyday care and advanced smiles</h2>
+    </div>
+    <div class="treatment-grid">
+      @for (treatment of treatments; track treatment.title) {
+        <article>
+          <mat-icon>{{ treatment.icon }}</mat-icon>
+          <h3>{{ treatment.title }}</h3>
+          <p>{{ treatment.text }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="section split">
+    <div>
+      <span class="eyebrow">Clinic facilities</span>
+      <h2>Modern dental rooms, digital workflow, and gentle support.</h2>
+      <p>Patients get clean operatories, careful consultation, WhatsApp reminders, transparent treatment guidance, and a reception flow built to reduce waiting.</p>
+      <ul>
+        <li>Comfortable waiting area and guided appointment support</li>
+        <li>Sterilized instruments and organized treatment rooms</li>
+        <li>WhatsApp confirmation and reminder messages for visits</li>
+        <li>Clear treatment explanation before every procedure</li>
+      </ul>
+    </div>
+    <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1000&q=80" alt="Modern dental clinic room">
+  </section>
+
+  <section id="gallery" class="section">
+    <div class="section-title">
+      <span class="eyebrow">Photo gallery</span>
+      <h2>Clinic spaces and patient care moments</h2>
+    </div>
+    <div class="gallery">
+      @for (image of gallery; track image) {
+        <img [src]="image" alt="Dental clinic gallery photo">
+      }
+    </div>
+  </section>
+
+  <section class="section split video-section">
+    <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=1000&q=80" alt="Dentist discussing treatment">
+    <div>
+      <span class="eyebrow">Patient story</span>
+      <h2>Understand the treatment before you sit in the chair.</h2>
+      <p>Use this space for clinic introduction videos, patient education clips, before-after walkthroughs, and treatment explainers. The management system can keep bookings and follow-ups connected after each visit.</p>
+      <a mat-stroked-button href="#booking">Plan my visit</a>
+    </div>
+  </section>
+
+  <section id="reviews" class="section">
+    <div class="section-title">
+      <span class="eyebrow">Testimonials</span>
+      <h2>Patients remember clear communication</h2>
+    </div>
+    <div class="reviews">
+      @for (review of testimonials; track review.name) {
+        <article>
+          <p>"{{ review.text }}"</p>
+          <strong>{{ review.name }}</strong>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section id="booking" class="section booking-band">
+    <div>
+      <span class="eyebrow">Book online</span>
+      <h2>No login needed. Choose your slot and get confirmation.</h2>
+      <p>Share your details, choose a visit time, and receive a confirmation message from the clinic.</p>
+    </div>
+    <div class="booking-panel">
+      <df-booking-form />
+    </div>
+  </section>
+
+  <section id="location" class="section location">
+    <div>
+      <span class="eyebrow">Visit us</span>
+      <h2>SmileCare Clinic, City Center</h2>
+      <p>2nd Floor, City Center Road, Indore, Madhya Pradesh</p>
+      <p>Phone: +91 98765 43210</p>
+      <p>Hours: Monday to Saturday, 9:00 AM - 7:00 PM</p>
+    </div>
+    <div class="map-box">
+      <mat-icon>location_on</mat-icon>
+      <strong>Clinic location</strong>
+      <span>Add your Google Maps embed here for the real address.</span>
+    </div>
+  </section>
+</section>

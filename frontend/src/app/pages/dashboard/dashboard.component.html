@@ -1,0 +1,40 @@
+<section class="page">
+  <div class="page-title">
+    <div>
+      <h1>Clinic command center</h1>
+      <p>Today’s schedule, patient growth, and revenue momentum.</p>
+    </div>
+  </div>
+
+  @if (loading) {
+    <mat-spinner />
+  } @else if (stats) {
+    <div class="stats-grid">
+      <df-stat-card label="Today's count" [value]="stats.todayCount" icon="event_available" />
+      <df-stat-card label="Total patients" [value]="stats.totalPatients" icon="groups" tone="green" />
+      <df-stat-card label="No-show %" [value]="(stats.noShowPercent | number:'1.0-1') + '%'" icon="person_off" tone="pink" />
+      <df-stat-card label="Monthly revenue" [value]="(stats.monthlyRevenue | currency:'INR':'symbol':'1.0-0') || '₹0'" icon="payments" tone="amber" />
+    </div>
+
+    <section class="panel funnel">
+      <h2>Conversion funnel</h2>
+      <div class="funnel-grid">
+        <div><span>Inquiries</span><strong>{{ stats.inquiries }}</strong></div>
+        <div><span>Bookings</span><strong>{{ stats.bookings }}</strong></div>
+        <div><span>Showed up</span><strong>{{ stats.showedUp }}</strong></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Today's schedule</h2>
+      <df-appointment-list [appointments]="stats.todaySchedule" />
+    </section>
+
+    <section class="panel">
+      <h2>Recent bookings</h2>
+      <df-appointment-list [appointments]="stats.recentBookings" />
+    </section>
+  } @else {
+    <p class="error-text">{{ error }}</p>
+  }
+</section>

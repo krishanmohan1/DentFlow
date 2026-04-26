@@ -1,0 +1,53 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <mat-form-field appearance="outline">
+    <mat-label>Name</mat-label>
+    <input matInput formControlName="name" autocomplete="name">
+    <mat-error>Name is required.</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Phone</mat-label>
+    <input matInput formControlName="phone" autocomplete="tel">
+    <mat-error>Enter a valid phone number.</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Date</mat-label>
+    <input matInput [matDatepicker]="picker" [min]="minDate" formControlName="date">
+    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Time</mat-label>
+    <mat-select formControlName="time">
+      @for (time of times; track time) {
+        <mat-option [value]="time">{{ time }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Treatment</mat-label>
+    <mat-select formControlName="treatmentType">
+      @for (treatment of treatments; track treatment) {
+        <mat-option [value]="treatment">{{ treatment }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <button mat-flat-button color="primary" type="submit" [disabled]="loading">
+    @if (loading) {
+      <mat-spinner diameter="18" />
+    } @else {
+      Book appointment
+    }
+  </button>
+
+  @if (message) {
+    <p class="success-text">{{ message }}</p>
+  }
+  @if (error) {
+    <p class="error-text">{{ error }}</p>
+  }
+</form>

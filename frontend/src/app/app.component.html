@@ -1,0 +1,27 @@
+<div class="shell" [class.doctor-shell]="showDoctorShell()">
+  @if (showDoctorShell()) {
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="mark">D</span>
+        <div>
+          <strong>DentaFlow</strong>
+          <small>Clinic OS</small>
+        </div>
+      </div>
+
+      <nav>
+        <a routerLink="/doctor/dashboard" routerLinkActive="active"><mat-icon>dashboard</mat-icon>Dashboard</a>
+        <a routerLink="/doctor/appointments" routerLinkActive="active"><mat-icon>event</mat-icon>Appointments</a>
+        <a routerLink="/doctor/patients" routerLinkActive="active"><mat-icon>groups</mat-icon>Patients</a>
+        <a routerLink="/doctor/whatsapp" routerLinkActive="active"><mat-icon>chat</mat-icon>WhatsApp</a>
+        <a routerLink="/"><mat-icon>open_in_new</mat-icon>Clinic website</a>
+      </nav>
+
+      <button mat-stroked-button type="button" (click)="logout()">Logout</button>
+    </aside>
+  }
+
+  <main [class.public]="!showDoctorShell()">
+    <router-outlet />
+  </main>
+</div>

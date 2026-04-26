@@ -1,0 +1,49 @@
+.stat {
+  min-height: 132px;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+
+  span {
+    display: block;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  strong {
+    display: block;
+    margin-top: 14px;
+    font-size: 2rem;
+    font-family: 'Sora';
+  }
+
+  mat-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.green mat-icon {
+  color: var(--success);
+}
+
+.pink mat-icon {
+  color: #ff79a8;
+}
+
+.amber mat-icon {
+  color: var(--warning);
+}
+
+.blue mat-icon {
+  color: var(--accent);
+}

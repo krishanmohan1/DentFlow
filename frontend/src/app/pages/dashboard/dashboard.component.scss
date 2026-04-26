@@ -1,0 +1,46 @@
+.stats-grid,
+.funnel-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+.funnel-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  div {
+    padding: 18px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+
+  span {
+    color: var(--muted);
+    display: block;
+  }
+
+  strong {
+    display: block;
+    margin-top: 10px;
+    font-size: 2rem;
+    font-family: 'Sora';
+  }
+}
+
+@media (max-width: 1000px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .stats-grid,
+  .funnel-grid {
+    grid-template-columns: 1fr;
+  }
+}

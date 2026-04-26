@@ -1,0 +1,46 @@
+<section class="page">
+  <div class="page-title">
+    <div>
+      <h1>Appointments</h1>
+      <p>Calendar view, list view, status updates, and double-booking protection.</p>
+    </div>
+    <button mat-flat-button color="primary" type="button" (click)="open()">New appointment</button>
+  </div>
+
+  <section class="panel calendar">
+    <button
+      mat-button
+      type="button"
+      *ngFor="let day of monthDays"
+      [class.selected]="isSelected(day)"
+      (click)="select(day)">
+      <span>{{ day | date:'EEE' }}</span>
+      <strong>{{ day | date:'d' }}</strong>
+      <small>{{ day | date:'MMM' }}</small>
+    </button>
+  </section>
+
+  <section class="panel">
+    <div class="list-head">
+      <h2>{{ selectedDate | date:'fullDate' }}</h2>
+      <mat-form-field appearance="outline">
+        <mat-label>Status</mat-label>
+        <mat-select [formControl]="statusFilter">
+          <mat-option value="">All</mat-option>
+          <mat-option value="PENDING">Pending</mat-option>
+          <mat-option value="CONFIRMED">Confirmed</mat-option>
+          <mat-option value="DONE">Done</mat-option>
+          <mat-option value="CANCELLED">Cancelled</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    @if (loading) {
+      <mat-spinner />
+    } @else if (error) {
+      <p class="error-text">{{ error }}</p>
+    } @else {
+      <df-appointment-list [appointments]="appointments" [editable]="true" (statusChange)="updateStatus($event)" />
+    }
+  </section>
+</section>

@@ -1,0 +1,105 @@
+:root {
+  --bg: #0b0f1a;
+  --surface: #131929;
+  --surface-2: #182038;
+  --accent: #4f8fff;
+  --success: #22c97e;
+  --danger: #ff5c77;
+  --warning: #f7b955;
+  --text: #edf4ff;
+  --muted: #9caad0;
+  --border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', Arial, sans-serif;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Sora', Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page {
+  display: grid;
+  gap: 24px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.7rem, 2.8vw, 2.8rem);
+  }
+
+  p {
+    margin: 8px 0 0;
+    color: var(--muted);
+  }
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.status.CONFIRMED,
+.status.DONE {
+  color: var(--success);
+}
+
+.status.PENDING {
+  color: var(--warning);
+}
+
+.status.CANCELLED {
+  color: var(--danger);
+}
+
+.error-text {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.success-text {
+  color: var(--success);
+  font-weight: 700;
+}
